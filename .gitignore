@@ -1,9 +1,23 @@
+
+# Database credentials and sensitive configuration
 core/db_cred.php
+.env
+
+# Logs
 error/error.log
+
+# Local editor settings
 .vscode/
 .cursor/
+
+# Operating system files
 .DS_Store
 Thumbs.db
+
+# Local database files
+schedule.db
+
+# User-uploaded images (keep the folders in Git)
 images/customers/*
 images/products/*
 !images/customers/.gitkeep

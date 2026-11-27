@@ -1,40 +1,52 @@
-# Shoppn — Tasks 1-4
+
+# ShopPN — E-Commerce Project
 
 ## Setup
+
 1. Import the database:
+   ```bash
    mysql -u root -p < database/shoppn.sql
-2. Edit core/db_cred.php with your local MySQL credentials.
-3. Point your web server (Apache/XAMPP/MAMP) at this folder, e.g. so it's
-   reachable at http://localhost/shoppn/
-4. Visit http://localhost/shoppn/index.php — the home page should load
-   with no PHP errors, and the nav/header/footer should render.
+   ```
+2. Edit `core/db_cred.php` with your local MySQL credentials.
+3. Point your web server (Apache/XAMPP/MAMP) at this folder so it is reachable at `http://localhost/shoppn/`.
+4. Visit `http://localhost/shoppn/index.php` to access the home page.
 
-## What's built
-- Task 1: database/shoppn.sql — customer, brands, categories, products, cart, orders
-- Task 2: core/db_class.php, core/core.php, index.php, views/layout/*, logout.php
-- Task 3: classes/CustomerClass.php (emailExists, addCustomer),
-  controllers/CustomerController.php (register), actions/register_action.php,
-  views/register.php, js/validate.js
-- Task 4: CustomerClass (getCustomerByEmail, login), CustomerController (login),
-  actions/login_action.php, views/login.php, access control in core/core.php
-  (is_logged_in, is_admin, require_login, require_admin), header.php nav states
+## Project Features
 
-## Left for later tasks (structure already in place)
-- classes/ProductClass.php / controllers/ProductController.php: full product
-  CRUD, search, admin views (views/admin/*.php)
-- classes/CartClass.php / controllers/CartController.php: add/remove/update
-  cart items, cart totals
-- actions/add_brand_action.php, add_category_action.php, add_product_action.php,
-  update_*_action.php, add_to_cart_action.php, remove_from_cart_action.php,
-  update_qty_action.php, process_payment_action.php
-- views/all_products.php, single_product.php, search_results.php, cart.php,
-  checkout.php, payment.php, payment_success.php, payment_failed.php,
-  account/edit_account.php, account/change_pass.php, account/delete_account.php
+- Customer registration and login
+- Customer account management
+- Product browsing and search
+- Shopping cart management
+- Product administration
+- Order processing and payment flow
 
-## Try it
-- Register at /views/register.php → you're logged in and redirected to
-  /views/account/my_account.php
-- Log out, then log back in at /views/login.php
-- To make an account an admin: register normally, then run
-  UPDATE customer SET user_role = 1 WHERE customer_email = 'you@example.com';
-  in your database — the header will then show an "Admin" link.
+## Project Structure
+
+- `database/` — Database files
+- `core/` — Core configuration and database connection
+- `classes/` — Data and business logic
+- `controllers/` — Application controllers
+- `actions/` — Form-processing actions
+- `views/` — User interface pages
+- `images/` — Product and customer images
+- `js/` — JavaScript files
+
+## Testing
+
+- Register a customer account.
+- Log out and log back in.
+- Browse products and add items to the cart.
+- Test the product administration features using an administrator account.
+- Test the checkout and payment flow.
+
+## Admin Account
+
+To make an account an administrator, register normally and run the following SQL command in your database:
+
+```sql
+UPDATE customer
+SET user_role = 1
+WHERE customer_email = 'you@example.com';
+```
+
+Replace the email with the administrator's registered email address.
