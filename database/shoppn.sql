@@ -51,13 +51,13 @@ CREATE TABLE IF NOT EXISTS products (
 -- cart
 
 CREATE TABLE IF NOT EXISTS cart (
-    cart_id     INT AUTO_INCREMENT PRIMARY KEY,
-    customer_id INT             NOT NULL,
-    product_id  INT             NOT NULL,
-    qty         INT             NOT NULL DEFAULT 1,
-    added_at    TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_cart_customer FOREIGN KEY (customer_id) REFERENCES customer(customer_id) ON DELETE CASCADE,
-    CONSTRAINT fk_cart_product  FOREIGN KEY (product_id)  REFERENCES products(product_id)  ON DELETE CASCADE
+    p_id    INT          NOT NULL,
+    ip_add  VARCHAR(50)  NOT NULL,
+    c_id    INT          DEFAULT NULL,
+    qty     INT          NOT NULL DEFAULT 1,
+    PRIMARY KEY (p_id, ip_add),
+    CONSTRAINT fk_cart_product  FOREIGN KEY (p_id) REFERENCES products(product_id) ON DELETE CASCADE,
+    CONSTRAINT fk_cart_customer FOREIGN KEY (c_id) REFERENCES customer(customer_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 
